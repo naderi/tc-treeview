@@ -16,6 +16,7 @@ Große Dateien öffnen sich schnell, fehlerhafte Dateien zeigen trotzdem alles b
 - **YAML:** `.yaml`, `.yml` – Anker und Aliase, Merge-Keys, Tags, mehrere Dokumente in einer Datei
 - **TOML:** `.toml`
 - **Windows-Registrierungsexporte:** `.reg`
+- **INI-Dateien:** `.ini`, `.inf` – Sektionen und Schlüssel als Baum; doppelte Sektionen und Schlüssel werden alle angezeigt, `;` und `#` leiten nur am Zeilenanfang einen Kommentar ein
 
 ## Funktionen
 
@@ -26,12 +27,12 @@ Große Dateien öffnen sich schnell, fehlerhafte Dateien zeigen trotzdem alles b
 - **Textcursor** im Quelltext (Kontextmenü > *Textcursor*, `Cursor=0` in `TreeView.ini`): Die Pfeiltasten bewegen ihn, Umschalt markiert, Strg+Pfeile springen wortweise, Pos1/Ende und Strg+Pos1/Ende wie in einem Editor. Nur die Cursor-Zeile wird hervorgehoben; die Statusleiste zeigt Zeile, Spalte und die Größe der Markierung (Zeichen und Zeilen)
 - **Minimap** im Quelltext: eine farbige Übersicht des gesamten Textes am rechten Rand; per Klick oder Ziehen wird gescrollt. Umschalten mit dem Icon am rechten Ende der Leiste (dasselbe Icon wie in [Synta](https://digitalent.dev/de/projects/synta/)), im Kontextmenü oder mit `Minimap=0` in `TreeView.ini`
 - **Zeilenumbruch** und **Formatiert anzeigen** als Icon-Knöpfe in der Leiste des Quelltexts (dieselben Icons wie in [Synta](https://digitalent.dev/de/projects/synta/)): *Zeilenumbruch* (Taste W, `Wrap=1` in `TreeView.ini`) bricht lange Zeilen an der Fensterbreite um; *Formatiert anzeigen* (Strg+Umschalt+B, `Formatted=0` in `TreeView.ini`) zeigt XML und JSON neu eingerückt oder genau so, wie sie in der Datei stehen, z. B. minifiziertes JSON
-- **Werte direkt bearbeiten**: Doppelklick auf einen Wert (im Quelltext markiert ein Doppelklick ein Wort), Strg+E oder F4 (Text, Zahlen, Booleans, XML-Attribute und Elementtext) – nur diese Stelle der Datei wird geändert, Kommentare und Formatierung bleiben erhalten (nicht bei `.reg`-Dateien). Geschrieben wird erst beim Speichern mit Strg+S; beim Schließen einer geänderten Datei wird nachgefragt
+- **Werte direkt bearbeiten**: Doppelklick auf einen Wert (im Quelltext markiert ein Doppelklick ein Wort), Strg+E oder F4 (Text, Zahlen, Booleans, XML-Attribute und Elementtext) – nur diese Stelle der Datei wird geändert, Kommentare und Formatierung bleiben erhalten (nicht bei `.reg`-Dateien). In INI-Dateien lassen sich Werte ändern; Schlüssel und Sektionen können nicht angelegt, umbenannt oder gelöscht werden. Geschrieben wird erst beim Speichern mit Strg+S; beim Schließen einer geänderten Datei wird nachgefragt
 - **Suchfeld** (optional, standardmäßig aus): *Suchfeld in der Leiste* im Kontextmenü oder `Search=1` in `TreeView.ini` (`Search=2` zeigt nur einen Such-Knopf, der das Feld öffnet). Eingabe = nächster Treffer, Umschalt+Eingabe = vorheriger, Esc = zurück zur Ansicht; alle Treffer werden markiert, der aktuelle hebt sich ab. Der Knopf `.*` sucht mit einem regulären Ausdruck. In der Quelltext-Ansicht werden die Treffer einzeln durchlaufen, auch mehrere in einer Zeile. Strg+Umschalt+F springt ins Feld (`SearchKey=F` macht Strg+F daraus, leer = kein Kurzbefehl)
 - **Farbschemata**: Ayu, GitHub, Solarized, One, Catppuccin, Gruvbox, Tokyo Night, Rosé Pine und Visual Studio, jeweils hell und dunkel (Kontextmenü > *Farbschema*, getrennt für helles und dunkles Design); *Standard* behält die ursprünglichen Farben. Es sind VS-Code-Farbschemata, eigene `*.json`-Dateien kannst du in den Ordner `Themes` neben dem Plugin legen
 - Strg+E / F4 auf einem Element oder Container ohne eigenen Wert bearbeitet den ersten Wert darin
 - **Immer öffnen** (Kontextmenü): *Zugeklappt* (Standard) oder *Aufgeklappt* – ob Dateien komplett aufgeklappt geöffnet werden; steht als `Expanded=0` / `Expanded=1` in `TreeView.ini`. *Alle aufklappen* / *Alle zuklappen* wirken nur auf die geöffnete Datei
-- Wert, Name, Pfad (XPath bei XML, JSONPath bei JSON) oder einen ganzen Knoten als XML/JSON/YAML über das Kontextmenü kopieren
+- Wert, Name, Pfad (XPath bei XML, JSONPath bei JSON, `Sektion\Schlüssel` bei INI) oder einen ganzen Knoten als XML/JSON/YAML über das Kontextmenü kopieren
 - Pfad des ausgewählten Knotens in der Statusleiste, dazu Format, Kodierung und Anzahl der Knoten
 - Syntaxfehler werden mit Zeilennummer gemeldet; alles bis zum Fehler wird trotzdem angezeigt
 - Wählbare Schriftart; helles und dunkles Design (automatisch wie Windows, wie Total Commander oder fest) im Windows-11-Look
